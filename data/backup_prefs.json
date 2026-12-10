@@ -1,0 +1,12 @@
+{
+  "auto_enabled": true,
+  "interval_min": 60,
+  "email_enabled": true,
+  "smtp_host": "smtp.mail.ru",
+  "smtp_port": 465,
+  "smtp_ssl": true,
+  "smtp_user": "kutkin.maks07@mail.ru",
+  "smtp_password": "sauad5JJEbbxdZiXv6S2",
+  "email_to": "kutkin.maks07@mail.ru",
+  "email_from": "kutkin.maks07@mail.ru"
+}

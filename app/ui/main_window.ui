@@ -1,0 +1,904 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Гастрономия Коми</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="rootLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+
+    <!-- LEFT SIDEBAR -->
+    <item>
+     <widget class="QFrame" name="sideNav">
+      <property name="minimumWidth"><number>200</number></property>
+      <property name="maximumWidth"><number>200</number></property>
+      <property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property>
+      <layout class="QVBoxLayout" name="sideLayout">
+       <property name="leftMargin"><number>8</number></property>
+       <property name="topMargin"><number>12</number></property>
+       <property name="rightMargin"><number>8</number></property>
+       <property name="bottomMargin"><number>12</number></property>
+       <property name="spacing"><number>2</number></property>
+
+       <item>
+        <widget class="QLabel" name="navAppTitle">
+         <property name="text"><string>Гастрономия Коми</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="navRoleLabel">
+         <property name="text"><string>Роль: Пользователь</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property>
+        </spacer>
+       </item>
+
+       <item><widget class="QLabel" name="secCatalog"><property name="text"><string>КАТАЛОГ</string></property></widget></item>
+       <item><widget class="QPushButton" name="navCatalog"><property name="text"><string>Заведения</string></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navDishes"><property name="text"><string>Блюда</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navRecipes"><property name="text"><string>Рецепты</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navMc"><property name="text"><string>Мастер-классы</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
+        </spacer>
+       </item>
+       <item><widget class="QLabel" name="secData"><property name="text"><string>ДАННЫЕ</string></property></widget></item>
+       <item><widget class="QPushButton" name="navImport"><property name="text"><string>Импорт</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navExport"><property name="text"><string>Экспорт</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navSync"><property name="text"><string>Синхронизация</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Policy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
+        </spacer>
+       </item>
+       <item><widget class="QLabel" name="secAdmin"><property name="text"><string>АДМИН</string></property></widget></item>
+       <item><widget class="QPushButton" name="navUsers"><property name="text"><string>Пользователи</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navAudit"><property name="text"><string>Журнал</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navSettings"><property name="text"><string>Настройки</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="logoutBtn">
+         <property name="text"><string>Выйти</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- RIGHT: stacked pages -->
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+
+     <widget class="QWidget" name="pageCatalog">
+      <layout class="QVBoxLayout" name="catalogLay">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <property name="bottomMargin"><number>16</number></property>
+       <item>
+        <widget class="QLabel" name="catalogTitle">
+         <property name="text"><string>Заведения</string></property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="catalogFilters">
+         <item>
+          <widget class="QLineEdit" name="searchEdit">
+           <property name="placeholderText"><string>Поиск...</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="typeFilter">
+           <item><property name="text"><string>Все типы</string></property></item>
+           <item><property name="text"><string>ресторан</string></property></item>
+           <item><property name="text"><string>кафе</string></property></item>
+           <item><property name="text"><string>этно-кафе</string></property></item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cityFilter">
+           <item><property name="text"><string>Все города</string></property></item>
+           <item><property name="text"><string>Сыктывкар</string></property></item>
+           <item><property name="text"><string>Ухта</string></property></item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="searchBtn">
+           <property name="text"><string>Найти</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="addEstBtn">
+           <property name="text"><string>+ Добавить</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="catalogBody">
+         <item>
+          <widget class="QGroupBox" name="selectedBox">
+           <property name="title"><string>Выбрано</string></property>
+           <property name="minimumWidth"><number>220</number></property>
+           <property name="maximumWidth"><number>240</number></property>
+           <layout class="QVBoxLayout">
+            <item><widget class="QLabel" name="selName"><property name="text"><string>Этно-кафе «Парма»</string></property></widget></item>
+            <item><widget class="QLabel" name="selType"><property name="text"><string>этно-кафе</string></property></widget></item>
+            <item><widget class="QLabel" name="selAddr"><property name="text"><string>ул. Коммунистическая, 23</string></property></widget></item>
+            <item><widget class="QLabel" name="selRating"><property name="text"><string>★ 4.7</string></property></widget></item>
+            <item><widget class="QPushButton" name="openCardBtn"><property name="text"><string>Открыть</string></property></widget></item>
+            <item><widget class="QPushButton" name="editEstBtn"><property name="text"><string>Редактировать</string></property></widget></item>
+            <item><widget class="QPushButton" name="delEstBtn"><property name="text"><string>Удалить</string></property></widget></item>
+            <item><spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="estTable">
+           <property name="columnCount"><number>4</number></property>
+           <property name="rowCount"><number>5</number></property>
+           <column><property name="text"><string>Название</string></property></column>
+           <column><property name="text"><string>Тип</string></property></column>
+           <column><property name="text"><string>Город</string></property></column>
+           <column><property name="text"><string>Рейтинг</string></property></column>
+           <item row="0" column="0"><property name="text"><string>Этно-кафе «Парма»</string></property></item>
+           <item row="0" column="1"><property name="text"><string>этно-кафе</string></property></item>
+           <item row="0" column="2"><property name="text"><string>Сыктывкар</string></property></item>
+           <item row="0" column="3"><property name="text"><string>4.7</string></property></item>
+           <item row="1" column="0"><property name="text"><string>Ресторан «Север»</string></property></item>
+           <item row="1" column="1"><property name="text"><string>ресторан</string></property></item>
+           <item row="1" column="2"><property name="text"><string>Сыктывкар</string></property></item>
+           <item row="1" column="3"><property name="text"><string>4.5</string></property></item>
+           <item row="2" column="0"><property name="text"><string>Кафе «Чудь»</string></property></item>
+           <item row="2" column="1"><property name="text"><string>кафе</string></property></item>
+           <item row="2" column="2"><property name="text"><string>Сыктывкар</string></property></item>
+           <item row="2" column="3"><property name="text"><string>4.3</string></property></item>
+           <item row="3" column="0"><property name="text"><string>Столовая «Воркута»</string></property></item>
+           <item row="3" column="1"><property name="text"><string>столовая</string></property></item>
+           <item row="3" column="2"><property name="text"><string>Воркута</string></property></item>
+           <item row="3" column="3"><property name="text"><string>4.0</string></property></item>
+           <item row="4" column="0"><property name="text"><string>Ресторан «Ижма»</string></property></item>
+           <item row="4" column="1"><property name="text"><string>ресторан</string></property></item>
+           <item row="4" column="2"><property name="text"><string>Ухта</string></property></item>
+           <item row="4" column="3"><property name="text"><string>4.6</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageCard">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>12</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QPushButton" name="backFromCardBtn">
+         <property name="text"><string>← К каталогу</string></property>
+         <property name="flat"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="cardTitle">
+         <property name="text"><string>Этно-кафе «Парма»</string></property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout">
+         <item>
+          <layout class="QVBoxLayout">
+           <item>
+            <widget class="QGroupBox">
+             <property name="title"><string>Блюда</string></property>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>• Шаньги — 180 ₽</string></property></widget></item>
+              <item><widget class="QLabel"><property name="text"><string>• Юрка — 320 ₽</string></property></widget></item>
+              <item><widget class="QLabel"><property name="text"><string>• Уха из сига — 250 ₽</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox">
+             <property name="title"><string>Отзывы</string></property>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>★★★★☆ Иван</string></property></widget></item>
+              <item><widget class="QLabel"><property name="text"><string>★★★★★ Мария</string></property></widget></item>
+              <item><widget class="QPushButton" name="addReviewBtn"><property name="text"><string>Оставить отзыв</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout">
+           <item>
+            <widget class="QFrame" name="mapFrame">
+             <property name="minimumHeight"><number>180</number></property>
+             <property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property>
+             <layout class="QVBoxLayout">
+              <item>
+               <widget class="QLabel">
+                <property name="text"><string>Карта (2GIS / OSM)</string></property>
+                <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox">
+             <property name="title"><string>О заведении</string></property>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Адрес: ул. Коммунистическая, 23</string></property></widget></item>
+              <item><widget class="QLabel"><property name="text"><string>Тел: +7-8212-20-11-22</string></property></widget></item>
+              <item>
+               <layout class="QHBoxLayout">
+                <item><widget class="QPushButton" name="editCardBtn"><property name="text"><string>Редактировать</string></property></widget></item>
+                <item><widget class="QPushButton" name="exportCardBtn"><property name="text"><string>Экспорт</string></property></widget></item>
+                <item><widget class="QPushButton" name="delCardBtn"><property name="text"><string>Удалить</string></property></widget></item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageCreateEst">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QLabel">
+         <property name="text"><string>Новое заведение</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Данные</string></property>
+         <property name="maximumWidth"><number>560</number></property>
+         <layout class="QVBoxLayout" name="pageCreateEstForm">
+          
+          <item><widget class="QLabel"><property name="text"><string>Название *</string></property></widget></item>
+          <item><widget class="QLineEdit" name="estNameEdit"/></item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Тип *</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="estTypeCombo">
+                <item><property name="text"><string>ресторан</string></property></item>
+                <item><property name="text"><string>кафе</string></property></item>
+                <item><property name="text"><string>этно-кафе</string></property></item>
+                <item><property name="text"><string>столовая</string></property></item>
+                <item><property name="text"><string>бар</string></property></item>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Телефон</string></property></widget></item>
+              <item><widget class="QLineEdit" name="estPhoneEdit"/></item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Адрес *</string></property></widget></item>
+          <item><widget class="QLineEdit" name="estAddrEdit"/></item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Широта</string></property></widget></item>
+              <item><widget class="QLineEdit" name="estLatEdit"/></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Долгота</string></property></widget></item>
+              <item><widget class="QLineEdit" name="estLonEdit"/></item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Описание</string></property></widget></item>
+          <item><widget class="QTextEdit" name="estDescEdit"><property name="maximumHeight"><number>80</number></property></widget></item>
+
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <widget class="QPushButton" name="pageCreateEstSaveBtn">
+              <property name="text"><string>Сохранить</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pageCreateEstCancelBtn">
+              <property name="text"><string>Отмена</string></property>
+             </widget>
+            </item>
+            <item>
+             <spacer>
+              <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageCreateDish">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QLabel">
+         <property name="text"><string>Новое блюдо</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Данные</string></property>
+         <property name="maximumWidth"><number>560</number></property>
+         <layout class="QVBoxLayout" name="pageCreateDishForm">
+          
+          <item><widget class="QLabel"><property name="text"><string>Название *</string></property></widget></item>
+          <item><widget class="QLineEdit" name="dishNameEdit"/></item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Категория *</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="dishCatCombo">
+                <item><property name="text"><string>суп</string></property></item>
+                <item><property name="text"><string>основное</string></property></item>
+                <item><property name="text"><string>выпечка</string></property></item>
+                <item><property name="text"><string>напиток</string></property></item>
+                <item><property name="text"><string>десерт</string></property></item>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Цена, ₽</string></property></widget></item>
+              <item><widget class="QLineEdit" name="dishPriceEdit"/></item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Заведение *</string></property></widget></item>
+          <item>
+           <widget class="QComboBox" name="dishEstCombo">
+            <item><property name="text"><string>Этно-кафе «Парма»</string></property></item>
+            <item><property name="text"><string>Ресторан «Север»</string></property></item>
+           </widget>
+          </item>
+          <item><widget class="QCheckBox" name="dishTradCheck"><property name="text"><string>Традиционное коми-блюдо</string></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Описание</string></property></widget></item>
+          <item><widget class="QTextEdit" name="dishDescEdit"><property name="maximumHeight"><number>70</number></property></widget></item>
+
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <widget class="QPushButton" name="pageCreateDishSaveBtn">
+              <property name="text"><string>Сохранить</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pageCreateDishCancelBtn">
+              <property name="text"><string>Отмена</string></property>
+             </widget>
+            </item>
+            <item>
+             <spacer>
+              <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageCreateRecipe">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QLabel">
+         <property name="text"><string>Новый рецепт</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Данные</string></property>
+         <property name="maximumWidth"><number>560</number></property>
+         <layout class="QVBoxLayout" name="pageCreateRecipeForm">
+          
+          <item><widget class="QLabel"><property name="text"><string>Блюдо *</string></property></widget></item>
+          <item>
+           <widget class="QComboBox" name="recipeDishCombo">
+            <item><property name="text"><string>Шаньги с картофелем</string></property></item>
+            <item><property name="text"><string>Юрка</string></property></item>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Время, мин *</string></property></widget></item>
+              <item><widget class="QSpinBox" name="recipeTimeSpin"><property name="minimum"><number>1</number></property><property name="value"><number>30</number></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Сложность *</string></property></widget></item>
+              <item>
+               <widget class="QComboBox" name="recipeDiffCombo">
+                <item><property name="text"><string>лёгкая</string></property></item>
+                <item><property name="text"><string>средняя</string></property></item>
+                <item><property name="text"><string>сложная</string></property></item>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Ингредиенты *</string></property></widget></item>
+          <item><widget class="QTextEdit" name="recipeIngEdit"><property name="maximumHeight"><number>70</number></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Шаги *</string></property></widget></item>
+          <item><widget class="QTextEdit" name="recipeStepsEdit"><property name="maximumHeight"><number>80</number></property></widget></item>
+
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <widget class="QPushButton" name="pageCreateRecipeSaveBtn">
+              <property name="text"><string>Сохранить</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pageCreateRecipeCancelBtn">
+              <property name="text"><string>Отмена</string></property>
+             </widget>
+            </item>
+            <item>
+             <spacer>
+              <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageCreateMc">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QLabel">
+         <property name="text"><string>Новый мастер-класс</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Данные</string></property>
+         <property name="maximumWidth"><number>560</number></property>
+         <layout class="QVBoxLayout" name="pageCreateMcForm">
+          
+          <item><widget class="QLabel"><property name="text"><string>Название *</string></property></widget></item>
+          <item><widget class="QLineEdit" name="mcNameEdit"/></item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Дата и время *</string></property></widget></item>
+              <item><widget class="QDateTimeEdit" name="mcDateEdit"><property name="calendarPopup"><bool>true</bool></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout">
+              <item><widget class="QLabel"><property name="text"><string>Минуты</string></property></widget></item>
+              <item><widget class="QSpinBox" name="mcDurSpin"><property name="value"><number>90</number></property></widget></item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Ведущий *</string></property></widget></item>
+          <item><widget class="QLineEdit" name="mcHostEdit"/></item>
+          <item><widget class="QLabel"><property name="text"><string>Заведение *</string></property></widget></item>
+          <item>
+           <widget class="QComboBox" name="mcEstCombo">
+            <item><property name="text"><string>Этно-кафе «Парма»</string></property></item>
+           </widget>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>YouTube URL</string></property></widget></item>
+          <item><widget class="QLineEdit" name="mcYoutubeEdit"/></item>
+          <item><widget class="QLabel"><property name="text"><string>Статус</string></property></widget></item>
+          <item>
+           <widget class="QComboBox" name="mcStatusCombo">
+            <item><property name="text"><string>Новый</string></property></item>
+            <item><property name="text"><string>В работе</string></property></item>
+            <item><property name="text"><string>Завершён</string></property></item>
+           </widget>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout">
+            <item>
+             <widget class="QPushButton" name="pageCreateMcSaveBtn">
+              <property name="text"><string>Сохранить</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="pageCreateMcCancelBtn">
+              <property name="text"><string>Отмена</string></property>
+             </widget>
+            </item>
+            <item>
+             <spacer>
+              <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer>
+         <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageReview">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>80</number></property>
+       <property name="rightMargin"><number>80</number></property>
+       <item>
+        <spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer>
+       </item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Отзыв</string></property>
+         <property name="maximumWidth"><number>420</number></property>
+         <layout class="QVBoxLayout">
+          <item><widget class="QLabel" name="reviewEstLabel"><property name="text"><string>Заведение: Этно-кафе «Парма»</string></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Оценка *</string></property></widget></item>
+          <item><widget class="QSpinBox" name="ratingSpin"><property name="minimum"><number>1</number></property><property name="maximum"><number>5</number></property><property name="value"><number>5</number></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Текст *</string></property></widget></item>
+          <item><widget class="QTextEdit" name="reviewTextEdit"><property name="maximumHeight"><number>100</number></property></widget></item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item><widget class="QPushButton" name="reviewSendBtn"><property name="text"><string>Отправить</string></property></widget></item>
+            <item><widget class="QPushButton" name="reviewCancelBtn"><property name="text"><string>Отмена</string></property></widget></item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageImport">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item><widget class="QLabel"><property name="text"><string>Импорт</string></property></widget></item>
+       <item>
+        <widget class="QFrame" name="dropZone">
+         <property name="minimumHeight"><number>120</number></property>
+         <property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property>
+         <layout class="QVBoxLayout">
+          <item>
+           <widget class="QLabel">
+            <property name="text"><string>Перетащите файл (CSV / Excel / JSON)</string></property>
+            <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout">
+         <item>
+          <widget class="QComboBox" name="importTypeCombo">
+           <item><property name="text"><string>Заведения</string></property></item>
+           <item><property name="text"><string>Блюда</string></property></item>
+           <item><property name="text"><string>Рецепты</string></property></item>
+          </widget>
+         </item>
+         <item><widget class="QPushButton" name="chooseFileBtn"><property name="text"><string>Выбрать файл</string></property></widget></item>
+         <item><widget class="QPushButton" name="importBtn"><property name="text"><string>Импортировать</string></property></widget></item>
+         <item><spacer><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+        </layout>
+       </item>
+       <item><widget class="QTextEdit" name="importLogEdit"><property name="placeholderText"><string>Протокол импорта...</string></property><property name="readOnly"><bool>true</bool></property></widget></item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageExport">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <item><widget class="QLabel"><property name="text"><string>Экспорт</string></property></widget></item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Параметры</string></property>
+         <property name="maximumWidth"><number>400</number></property>
+         <layout class="QVBoxLayout">
+          <item><widget class="QLabel"><property name="text"><string>Набор</string></property></widget></item>
+          <item>
+           <widget class="QComboBox" name="exportSetCombo">
+            <item><property name="text"><string>Заведения</string></property></item>
+            <item><property name="text"><string>Блюда</string></property></item>
+            <item><property name="text"><string>Рецепты</string></property></item>
+           </widget>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Формат</string></property></widget></item>
+          <item>
+           <widget class="QComboBox" name="exportFormatCombo">
+            <item><property name="text"><string>CSV</string></property></item>
+            <item><property name="text"><string>Excel</string></property></item>
+            <item><property name="text"><string>JSON</string></property></item>
+           </widget>
+          </item>
+          <item><widget class="QPushButton" name="exportBtn"><property name="text"><string>Экспортировать</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+       <item><spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageSync">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <item><widget class="QLabel"><property name="text"><string>Синхронизация</string></property></widget></item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Очередь API</string></property>
+         <property name="maximumWidth"><number>400</number></property>
+         <layout class="QVBoxLayout">
+          <item><widget class="QLabel" name="syncStatusLabel"><property name="text"><string>Статус: готово</string></property></widget></item>
+          <item><widget class="QCheckBox" name="syncGeoCheck"><property name="text"><string>Геоданные (2GIS / OSM)</string></property><property name="checked"><bool>true</bool></property></widget></item>
+          <item><widget class="QCheckBox" name="syncYtCheck"><property name="text"><string>YouTube Data API</string></property><property name="checked"><bool>true</bool></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Кеш: 0 записей</string></property></widget></item>
+          <item><widget class="QPushButton" name="syncNowBtn"><property name="text"><string>Синхронизировать</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+       <item><spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageUsers">
+      <layout class="QHBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Пользователь</string></property>
+         <property name="minimumWidth"><number>200</number></property>
+         <property name="maximumWidth"><number>220</number></property>
+         <layout class="QVBoxLayout">
+          <item><widget class="QLabel" name="userLoginLabel"><property name="text"><string>ivanov</string></property></widget></item>
+          <item><widget class="QLabel" name="userNameLabel"><property name="text"><string>Иван Иванов</string></property></widget></item>
+          <item><widget class="QLabel" name="userRoleLabel"><property name="text"><string>Роль: Пользователь</string></property></widget></item>
+          <item><widget class="QPushButton" name="changeRoleBtn"><property name="text"><string>Изменить роль</string></property></widget></item>
+          <item><widget class="QPushButton" name="blockUserBtn"><property name="text"><string>Заблокировать</string></property></widget></item>
+          <item><spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="usersTable">
+         <property name="columnCount"><number>4</number></property>
+         <property name="rowCount"><number>3</number></property>
+         <column><property name="text"><string>Логин</string></property></column>
+         <column><property name="text"><string>Имя</string></property></column>
+         <column><property name="text"><string>Роль</string></property></column>
+         <column><property name="text"><string>Статус</string></property></column>
+         <item row="0" column="0"><property name="text"><string>admin</string></property></item>
+         <item row="0" column="1"><property name="text"><string>Администратор</string></property></item>
+         <item row="0" column="2"><property name="text"><string>Админ</string></property></item>
+         <item row="0" column="3"><property name="text"><string>Активен</string></property></item>
+         <item row="1" column="0"><property name="text"><string>ivanov</string></property></item>
+         <item row="1" column="1"><property name="text"><string>Иван Иванов</string></property></item>
+         <item row="1" column="2"><property name="text"><string>Польз.</string></property></item>
+         <item row="1" column="3"><property name="text"><string>Активен</string></property></item>
+         <item row="2" column="0"><property name="text"><string>petrova</string></property></item>
+         <item row="2" column="1"><property name="text"><string>Мария Петрова</string></property></item>
+         <item row="2" column="2"><property name="text"><string>Польз.</string></property></item>
+         <item row="2" column="3"><property name="text"><string>Блок.</string></property></item>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageAudit">
+      <layout class="QVBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item><widget class="QLabel"><property name="text"><string>Журнал аудита</string></property></widget></item>
+       <item>
+        <layout class="QHBoxLayout">
+         <item><widget class="QDateTimeEdit" name="auditFrom"><property name="calendarPopup"><bool>true</bool></property></widget></item>
+         <item><widget class="QDateTimeEdit" name="auditTo"><property name="calendarPopup"><bool>true</bool></property></widget></item>
+         <item>
+          <widget class="QComboBox" name="auditUserFilter">
+           <item><property name="text"><string>Все пользователи</string></property></item>
+          </widget>
+         </item>
+         <item><widget class="QPushButton" name="auditApplyBtn"><property name="text"><string>Применить</string></property></widget></item>
+         <item><widget class="QPushButton" name="auditExportBtn"><property name="text"><string>CSV</string></property></widget></item>
+         <item><spacer><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="auditTable">
+         <property name="columnCount"><number>5</number></property>
+         <property name="rowCount"><number>3</number></property>
+         <column><property name="text"><string>Когда</string></property></column>
+         <column><property name="text"><string>Кто</string></property></column>
+         <column><property name="text"><string>Действие</string></property></column>
+         <column><property name="text"><string>Объект</string></property></column>
+         <column><property name="text"><string>Итог</string></property></column>
+         <item row="0" column="0"><property name="text"><string>23.10 14:32</string></property></item>
+         <item row="0" column="1"><property name="text"><string>admin</string></property></item>
+         <item row="0" column="2"><property name="text"><string>Вход</string></property></item>
+         <item row="0" column="3"><property name="text"><string>—</string></property></item>
+         <item row="0" column="4"><property name="text"><string>Успех</string></property></item>
+         <item row="1" column="0"><property name="text"><string>23.10 14:35</string></property></item>
+         <item row="1" column="1"><property name="text"><string>ivanov</string></property></item>
+         <item row="1" column="2"><property name="text"><string>Создание</string></property></item>
+         <item row="1" column="3"><property name="text"><string>Заведение #12</string></property></item>
+         <item row="1" column="4"><property name="text"><string>Успех</string></property></item>
+         <item row="2" column="0"><property name="text"><string>23.10 14:40</string></property></item>
+         <item row="2" column="1"><property name="text"><string>ivanov</string></property></item>
+         <item row="2" column="2"><property name="text"><string>Импорт</string></property></item>
+         <item row="2" column="3"><property name="text"><string>file.csv</string></property></item>
+         <item row="2" column="4"><property name="text"><string>Ошибка</string></property></item>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+
+     <widget class="QWidget" name="pageSettings">
+      <layout class="QHBoxLayout">
+       <property name="leftMargin"><number>20</number></property>
+       <property name="topMargin"><number>16</number></property>
+       <property name="rightMargin"><number>20</number></property>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>Кеш</string></property>
+         <layout class="QVBoxLayout">
+          <item><widget class="QLabel"><property name="text"><string>TTL, сек</string></property></widget></item>
+          <item><widget class="QSpinBox" name="ttlSpin"><property name="maximum"><number>999999</number></property><property name="value"><number>86400</number></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Записей: 0</string></property></widget></item>
+          <item><widget class="QPushButton" name="clearCacheBtn"><property name="text"><string>Очистить кеш</string></property></widget></item>
+          <item><widget class="QPushButton" name="saveCacheBtn"><property name="text"><string>Сохранить</string></property></widget></item>
+          <item><spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox">
+         <property name="title"><string>API</string></property>
+         <layout class="QVBoxLayout">
+          <item><widget class="QLabel"><property name="text"><string>YouTube API key</string></property></widget></item>
+          <item><widget class="QLineEdit" name="ytKeyEdit"><property name="echoMode"><enum>QLineEdit::EchoMode::Password</enum></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Overpass / 2GIS URL</string></property></widget></item>
+          <item><widget class="QLineEdit" name="osmUrlEdit"><property name="text"><string>https://overpass-api.de/api/interpreter</string></property></widget></item>
+          <item><widget class="QLabel"><property name="text"><string>Таймаут, с</string></property></widget></item>
+          <item><widget class="QSpinBox" name="timeoutSpin"><property name="value"><number>10</number></property></widget></item>
+          <item><widget class="QPushButton" name="testApiBtn"><property name="text"><string>Проверить</string></property></widget></item>
+          <item><widget class="QPushButton" name="saveApiBtn"><property name="text"><string>Сохранить</string></property></widget></item>
+          <item><spacer><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
